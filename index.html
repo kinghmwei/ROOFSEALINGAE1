@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoofSealing.ae — Roof Waterproofing Dubai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --black: #080808;
+    --white: #f5f5f0;
+    --off-white: #ededea;
+    --mid-grey: #a0a09a;
+    --dark-grey: #1a1a1a;
+    --accent: #c8b89a;
+    --accent-light: #e8ddd0;
+    --steel: #2a2f35;
+    --grid-line: rgba(255,255,255,0.04);
+    --transition: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 12px; height: 12px;
+    background: var(--white);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s var(--transition), height 0.3s var(--transition), background 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s var(--transition), width 0.4s var(--transition), height 0.4s var(--transition);
+  }
+  body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 20px; height: 20px; }
+  body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 70px; height: 70px; border-color: rgba(200,184,154,0.6); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    mix-blend-mode: normal;
+  }
+  nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    position: relative;
+    z-index: 1;
+  }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.4s var(--transition);
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    border: none;
+    padding: 12px 24px;
+    cursor: none;
+    position: relative;
+    z-index: 1;
+    transition: background 0.3s, color 0.3s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    overflow: hidden;
+  }
+
+  /* Animated grid background */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    top: -200px; right: -100px;
+    background: radial-gradient(circle, rgba(200,184,154,0.12) 0%, transparent 70%);
+    animation: orbFloat1 12s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 400px; height: 400px;
+    bottom: 100px; left: 10%;
+    background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+    animation: orbFloat2 15s ease-in-out infinite;
+  }
+  @keyframes orbFloat1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-30px, 40px) scale(1.1); }
+  }
+  @keyframes orbFloat2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -30px); }
+  }
+
+  /* Raindrops animation */
+  .raindrop-canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s var(--transition) forwards;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero-label::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 14rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .hero-title .line {
+    display: block;
+    opacity: 0;
+    transform: translateY(100%);
+    animation: slideUp 0.9s var(--transition) forwards;
+  }
+  .hero-title .line:nth-child(1) { animation-delay: 0.5s; }
+  .hero-title .line:nth-child(2) { animation-delay: 0.7s; color: var(--accent); }
+  .hero-title .line:nth-child(3) { animation-delay: 0.9s; }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 48px;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s var(--transition) forwards;
+  }
+  .hero-sub {
+    max-width: 360px;
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--mid-grey);
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--white);
+    display: block;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    display: block;
+    margin-top: 4px;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s var(--transition) forwards;
+  }
+  .scroll-indicator span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--mid-grey), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-strip {
+    width: 100%;
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 18px 0;
+    background: var(--dark-grey);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.15em;
+    color: var(--mid-grey);
+    padding: 0 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .marquee-item .dot {
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS ── */
+  section { position: relative; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 80px;
+  }
+  .section-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+  }
+  .section-title em {
+    font-style: normal;
+    color: var(--mid-grey);
+  }
+
+  /* ── ABOUT / INTRO ── */
+  .about {
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--dark-grey);
+    overflow: hidden;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,184,154,0.08) 0%, transparent 60%);
+  }
+  .about-visual-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Animated roof illustration */
+  .roof-svg {
+    width: 80%;
+    max-width: 340px;
+  }
+  .roof-drop {
+    animation: dropFall 2s ease-in infinite;
+    transform-origin: center top;
+  }
+  .roof-drop:nth-child(2) { animation-delay: 0.4s; }
+  .roof-drop:nth-child(3) { animation-delay: 0.8s; }
+  .roof-drop:nth-child(4) { animation-delay: 1.2s; }
+  .roof-shield { animation: shieldPulse 3s ease-in-out infinite; }
+  @keyframes dropFall {
+    0% { opacity: 0; transform: translateY(-20px); }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(60px); }
+  }
+  @keyframes shieldPulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.02); }
+  }
+  .about-tag {
+    position: absolute;
+    bottom: 32px; right: 32px;
+    background: rgba(200,184,154,0.12);
+    border: 1px solid rgba(200,184,154,0.2);
+    padding: 16px 24px;
+    backdrop-filter: blur(10px);
+  }
+  .about-tag p {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--accent);
+  }
+  .about-tag span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+  }
+  .about-content { }
+  .about-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--mid-grey);
+    margin-bottom: 40px;
+  }
+  .about-desc strong { color: var(--white); font-weight: 500; }
+  .about-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 8px 16px;
+    color: var(--mid-grey);
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .badge:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 120px 48px;
+    background: var(--dark-grey);
+    position: relative;
+    overflow: hidden;
+  }
+  .services::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%; height: 2px;
+    background: linear-gradient(to left, var(--accent), transparent);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--black);
+    padding: 56px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.5s var(--transition);
+    cursor: none;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--transition);
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: #111; }
+  .service-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 32px;
+    display: block;
+  }
+  .service-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 28px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover .service-icon { opacity: 1; }
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+  .service-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--mid-grey);
+    margin-bottom: 32px;
+  }
+  .service-arrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    transition: color 0.3s, gap 0.3s;
+    text-decoration: none;
+    cursor: none;
+  }
+  .service-card:hover .service-arrow { color: var(--accent); gap: 20px; }
+  .service-arrow-line {
+    width: 30px; height: 1px;
+    background: currentColor;
+    transition: width 0.3s var(--transition);
+    position: relative;
+  }
+  .service-arrow-line::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 6px; height: 6px;
+    border-right: 1px solid currentColor;
+    border-top: 1px solid currentColor;
+  }
+  .service-card:hover .service-arrow-line { width: 50px; }
+
+  /* ── PROCESS ── */
+  .process {
+    padding: 120px 48px;
+    overflow: hidden;
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    position: relative;
+    margin-top: 80px;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(200,184,154,0.3), transparent);
+  }
+  .process-step {
+    padding: 0 24px;
+    position: relative;
+  }
+  .step-node {
+    width: 64px; height: 64px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+    position: relative;
+    transition: border-color 0.4s, background 0.4s;
+    background: var(--black);
+  }
+  .step-node.active, .step-node:hover {
+    border-color: var(--accent);
+    background: rgba(200,184,154,0.08);
+  }
+  .step-node-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--mid-grey);
+    transition: color 0.3s;
+  }
+  .step-node.active .step-node-num, .step-node:hover .step-node-num { color: var(--accent); }
+  .step-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .step-desc {
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--mid-grey);
+  }
+
+  /* ── TECH / GERMAN ── */
+  .tech {
+    padding: 120px 48px;
+    background: var(--white);
+    color: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+  .tech::before {
+    content: 'FRANKOSIL®';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20vw;
+    color: rgba(0,0,0,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+  }
+  .tech .section-title { color: var(--black); }
+  .tech .section-title em { color: rgba(0,0,0,0.3); }
+  .tech .section-number { color: rgba(0,0,0,0.4); }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .tech-features {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tech-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: padding-left 0.4s var(--transition);
+    cursor: none;
+  }
+  .tech-feature:hover { padding-left: 12px; }
+  .tech-feature-icon {
+    width: 24px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+  }
+  .tech-feature:hover .tech-feature-icon { opacity: 1; }
+  .tech-feature-text h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+  .tech-feature-text p {
+    font-size: 0.83rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(0,0,0,0.5);
+  }
+  .tech-visual {
+    position: relative;
+  }
+  .tech-card {
+    background: var(--black);
+    color: var(--white);
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tech-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), transparent);
+  }
+  .tech-card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .tech-card-label::before { content: '🇩🇪'; font-size: 1rem; }
+  .tech-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+  .tech-card p {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--mid-grey);
+    margin-bottom: 40px;
+  }
+  .tech-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .spec-item { }
+  .spec-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--accent);
+    display: block;
+  }
+  .spec-key {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ── PRICING ── */
+  .pricing {
+    padding: 120px 48px;
+    background: var(--dark-grey);
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 80px;
+  }
+  .price-card {
+    background: var(--black);
+    padding: 56px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s var(--transition);
+    cursor: none;
+  }
+  .price-card.featured {
+    background: var(--white);
+    color: var(--black);
+  }
+  .price-card.featured .price-name,
+  .price-card.featured .price-amount,
+  .price-card.featured .price-list li { color: var(--black); }
+  .price-card.featured .price-label { color: rgba(0,0,0,0.5); }
+  .price-card.featured .price-unit { color: rgba(0,0,0,0.4); }
+  .price-card.featured .price-divider { background: rgba(0,0,0,0.1); }
+  .price-card:hover { transform: translateY(-4px); }
+  .price-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--black);
+    padding: 6px 14px;
+    display: inline-block;
+    margin-bottom: 32px;
+  }
+  .price-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 0.03em;
+  }
+  .price-label {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--mid-grey);
+    margin-bottom: 40px;
+  }
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--white);
+    line-height: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .price-currency {
+    font-size: 1.5rem;
+    margin-top: 8px;
+    opacity: 0.6;
+  }
+  .price-unit {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--mid-grey);
+    margin-top: 8px;
+    align-self: flex-end;
+    margin-bottom: 4px;
+  }
+  .price-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 32px 0;
+  }
+  .price-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .price-list li {
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: var(--mid-grey);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.5;
+  }
+  .price-list li::before {
+    content: '—';
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .price-cta {
+    display: block;
+    width: 100%;
+    margin-top: 40px;
+    padding: 16px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+    border: none;
+  }
+  .price-card:not(.featured) .price-cta {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--mid-grey);
+  }
+  .price-card:not(.featured) .price-cta:hover {
+    background: rgba(255,255,255,0.05);
+    color: var(--white);
+  }
+  .price-card.featured .price-cta {
+    background: var(--black);
+    color: var(--white);
+  }
+  .price-card.featured .price-cta:hover { background: var(--accent); color: var(--black); }
+
+  /* ── COVERAGE ── */
+  .coverage {
+    padding: 120px 48px;
+    overflow: hidden;
+  }
+  .coverage-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .location-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+  }
+  .location-item {
+    padding: 16px 20px;
+    background: var(--dark-grey);
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: var(--mid-grey);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.3s, color 0.3s;
+    cursor: none;
+  }
+  .location-item::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .location-item:hover { background: #1f1f1f; color: var(--white); }
+  .coverage-right {}
+  .map-placeholder {
+    background: var(--dark-grey);
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Animated UAE map dots */
+  .map-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: mapPulse 2s ease-in-out infinite;
+  }
+  .map-dot::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    animation: mapRing 2s ease-in-out infinite;
+  }
+  @keyframes mapPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+  }
+  @keyframes mapRing {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(3); opacity: 0; }
+  }
+  .map-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    letter-spacing: 0.05em;
+  }
+  .map-uae-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--mid-grey);
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 32px;
+    text-align: center;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 120px 48px;
+    background: var(--dark-grey);
+    overflow: hidden;
+  }
+  .testimonials-track-wrapper {
+    overflow: hidden;
+    margin-top: 80px;
+    position: relative;
+  }
+  .testimonials-track-wrapper::before,
+  .testimonials-track-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 100px;
+    z-index: 2;
+  }
+  .testimonials-track-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, var(--dark-grey), transparent);
+  }
+  .testimonials-track-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, var(--dark-grey), transparent);
+  }
+  .testimonials-track {
+    display: flex;
+    gap: 24px;
+    animation: testimonialsScroll 30s linear infinite;
+  }
+  .testimonials-track:hover { animation-play-state: paused; }
+  @keyframes testimonialsScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .testimonial-card {
+    min-width: 380px;
+    background: var(--black);
+    padding: 40px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: 20px; right: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: rgba(200,184,154,0.08);
+    line-height: 1;
+  }
+  .testimonial-stars {
+    color: var(--accent);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+  .testimonial-text {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--mid-grey);
+    margin-bottom: 28px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .testimonial-avatar {
+    width: 40px; height: 40px;
+    background: var(--dark-grey);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+  }
+  .testimonial-name {
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--white);
+    display: block;
+  }
+  .testimonial-loc {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: var(--mid-grey);
+    text-transform: uppercase;
+    display: block;
+  }
+
+  /* ── FAQ ── */
+  .faq {
+    padding: 120px 48px;
+  }
+  .faq-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .faq-list { }
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+  }
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    cursor: none;
+    gap: 24px;
+  }
+  .faq-question h4 {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.4;
+    transition: color 0.3s;
+  }
+  .faq-question:hover h4 { color: var(--accent); }
+  .faq-toggle {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.3s, background 0.3s;
+    font-size: 1rem;
+    color: var(--mid-grey);
+  }
+  .faq-item.open .faq-toggle {
+    border-color: var(--accent);
+    background: rgba(200,184,154,0.1);
+    color: var(--accent);
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s var(--transition);
+  }
+  .faq-item.open .faq-answer { max-height: 200px; }
+  .faq-answer p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--mid-grey);
+    padding-bottom: 28px;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    padding: 100px 48px;
+    background: var(--white);
+    color: var(--black);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,184,154,0.15) 0%, transparent 60%);
+  }
+  .cta-banner-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 9rem);
+    line-height: 0.92;
+    color: var(--black);
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-banner-title span { color: var(--accent); }
+  .cta-banner-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(0,0,0,0.5);
+    margin-bottom: 56px;
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin-left: auto; margin-right: auto;
+    line-height: 1.7;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-primary {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 20px 48px;
+    cursor: none;
+    text-decoration: none;
+    transition: background 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); color: var(--black); }
+  .btn-secondary {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--black);
+    border: 1px solid rgba(0,0,0,0.2);
+    padding: 20px 48px;
+    cursor: none;
+    text-decoration: none;
+    transition: border-color 0.3s, background 0.3s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--black); background: rgba(0,0,0,0.04); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 80px 48px 48px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-tagline {
+    font-size: 0.83rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--mid-grey);
+    max-width: 280px;
+    margin-bottom: 28px;
+  }
+  .footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: var(--mid-grey);
+    margin-bottom: 10px;
+    transition: color 0.3s;
+    text-decoration: none;
+    cursor: none;
+  }
+  .footer-contact-item:hover { color: var(--white); }
+  .footer-contact-icon {
+    width: 16px; height: 16px;
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+  .footer-col-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-links a {
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: var(--mid-grey);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+  }
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: var(--mid-grey);
+  }
+  .footer-iso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ── LIVE TICKER ── */
+  .live-ticker {
+    position: fixed;
+    top: 80px;
+    right: 48px;
+    z-index: 900;
+    background: rgba(8,8,8,0.9);
+    border: 1px solid rgba(200,184,154,0.2);
+    padding: 12px 18px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .live-ticker.show { opacity: 1; }
+  .live-dot {
+    width: 6px; height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: livePulse 1.5s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .live-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: var(--mid-grey);
+    text-transform: uppercase;
+  }
+  .live-value {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+
+  /* ── FLOATING WHATSAPP ── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 40px;
+    right: 48px;
+    z-index: 900;
+    width: 56px; height: 56px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    text-decoration: none;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    transition: transform 0.3s var(--transition), background 0.3s;
+    animation: floatBounce 3s ease-in-out infinite;
+  }
+  .whatsapp-float:hover { transform: scale(1.1) !important; background: var(--accent); }
+  @keyframes floatBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* ── PAGE LOADER ── */
+  .loader {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    transition: opacity 0.8s, visibility 0.8s;
+  }
+  .loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+  .loader-logo span { color: var(--accent); }
+  .loader-bar {
+    width: 240px; height: 1px;
+    background: rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .loader-fill {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    background: var(--accent);
+    animation: loaderFill 1.8s var(--transition) forwards;
+  }
+  @keyframes loaderFill {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  .loader-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--mid-grey);
+  }
+
+  /* ── COUNTER ANIMATION ── */
+  .count-up { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-logo">ROOF<span>SEALING</span>.AE</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-pct" id="loaderPct">0%</div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LIVE TICKER -->
+<div class="live-ticker" id="liveTicker">
+  <div class="live-dot"></div>
+  <span class="live-text">Live Weather Dubai</span>
+  <span class="live-value" id="weatherVal">42°C · UV High</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ROOF<span>SEALING</span>.AE</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#coverage">Coverage</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="tel:+971000000000" class="nav-cta">Free Inspection</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <canvas class="raindrop-canvas" id="rainCanvas"></canvas>
+
+  <div class="hero-label">Dubai's Premier Waterproofing Specialists</div>
+  <h1 class="hero-title">
+    <span class="line">SEAL</span>
+    <span class="line">YOUR</span>
+    <span class="line">ROOF.</span>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-sub">Professional roof waterproofing for villas, flat roofs & warehouses across Dubai and the UAE. German-engineered Frankosil® liquid membrane technology — built for extreme heat, UV, and heavy rainfall.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num count-up" data-target="20">0</span>
+        <span class="stat-label">Year Warranty</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">120°</span>
+        <span class="stat-label">Heat Resistant</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num count-up" data-target="48">0</span>
+        <span class="stat-label">Hr Completion</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item"><div class="dot"></div> Villa Waterproofing</div>
+    <div class="marquee-item"><div class="dot"></div> Flat Roof Sealing</div>
+    <div class="marquee-item"><div class="dot"></div> Warehouse Protection</div>
+    <div class="marquee-item"><div class="dot"></div> German Frankosil® Technology</div>
+    <div class="marquee-item"><div class="dot"></div> ISO Certified</div>
+    <div class="marquee-item"><div class="dot"></div> 20-Year Warranty</div>
+    <div class="marquee-item"><div class="dot"></div> Free Inspection</div>
+    <div class="marquee-item"><div class="dot"></div> Seamless Membrane System</div>
+    <div class="marquee-item"><div class="dot"></div> UAE Nationwide Coverage</div>
+    <div class="marquee-item"><div class="dot"></div> Villa Waterproofing</div>
+    <div class="marquee-item"><div class="dot"></div> Flat Roof Sealing</div>
+    <div class="marquee-item"><div class="dot"></div> Warehouse Protection</div>
+    <div class="marquee-item"><div class="dot"></div> German Frankosil® Technology</div>
+    <div class="marquee-item"><div class="dot"></div> ISO Certified</div>
+    <div class="marquee-item"><div class="dot"></div> 20-Year Warranty</div>
+    <div class="marquee-item"><div class="dot"></div> Free Inspection</div>
+    <div class="marquee-item"><div class="dot"></div> Seamless Membrane System</div>
+    <div class="marquee-item"><div class="dot"></div> UAE Nationwide Coverage</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual reveal">
+    <div class="about-visual-inner">
+      <svg class="roof-svg" viewBox="0 0 340 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Roof structure -->
+        <rect x="20" y="120" width="300" height="160" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <!-- Roof top -->
+        <polygon points="170,20 340,120 0,120" fill="rgba(255,255,255,0.06)" stroke="rgba(200,184,154,0.3)" stroke-width="1"/>
+        <!-- Protective coating layer -->
+        <rect class="roof-shield" x="20" y="118" width="300" height="6" fill="rgba(200,184,154,0.4)" rx="1"/>
+        <!-- Windows -->
+        <rect x="60" y="160" width="60" height="50" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+        <rect x="220" y="160" width="60" height="50" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+        <!-- Door -->
+        <rect x="140" y="190" width="60" height="90" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+        <!-- Raindrops ABOVE roof (blocked) -->
+        <circle class="roof-drop" cx="80" cy="60" r="3" fill="rgba(200,184,154,0.6)"/>
+        <circle class="roof-drop" cx="140" cy="40" r="2" fill="rgba(200,184,154,0.4)"/>
+        <circle class="roof-drop" cx="200" cy="55" r="3" fill="rgba(200,184,154,0.6)"/>
+        <circle class="roof-drop" cx="260" cy="45" r="2" fill="rgba(200,184,154,0.5)"/>
+        <!-- Shield tick -->
+        <path class="roof-shield" d="M148 85 L160 97 L185 72" stroke="rgba(200,184,154,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="roof-shield" cx="166" cy="85" r="20" stroke="rgba(200,184,154,0.3)" stroke-width="1" fill="none"/>
+        <!-- Drop lines (water running off) -->
+        <line x1="0" y1="120" x2="0" y2="280" stroke="rgba(200,184,154,0.15)" stroke-width="1"/>
+        <line x1="340" y1="120" x2="340" y2="280" stroke="rgba(200,184,154,0.15)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="about-tag">
+      <p>20yr</p>
+      <span>Guaranteed Protection</span>
+    </div>
+  </div>
+  <div class="about-content reveal reveal-delay-2">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2 class="section-title">PROTECTING<br><em>DUBAI'S</em><br>ROOFTOPS.</h2>
+    </div>
+    <p class="about-desc">
+      <strong>RoofSealing.ae</strong> is a specialized waterproofing service operated by IDT Trading LLC and IDT Services LLC FZ in Dubai. We focus exclusively on professional roof and building sealing solutions for <strong>residential, commercial, and industrial</strong> properties across the UAE.
+    </p>
+    <p class="about-desc">
+      Dubai's roofs face constant assault from extreme heat, UV radiation, and sudden heavy rainfall. Our German-engineered seamless membrane system adapts to structural movement and temperature extremes — protecting your investment for decades.
+    </p>
+    <div class="about-badges">
+      <span class="badge">ISO Certified</span>
+      <span class="badge">German Technology</span>
+      <span class="badge">Eco-Friendly</span>
+      <span class="badge">IDT Trading LLC</span>
+      <span class="badge">Free Site Survey</span>
+      <span class="badge">1–2 Day Project</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <span class="section-number">02</span>
+    <h2 class="section-title">OUR<br><em>SPECIALIST</em><br>SERVICES.</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-num">S.01</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M24 4L44 16V44H4V16L24 4Z" stroke="rgba(200,184,154,0.8)"/>
+        <rect x="16" y="28" width="16" height="16" stroke="rgba(255,255,255,0.4)"/>
+        <path d="M4 16H44" stroke="rgba(200,184,154,0.4)"/>
+      </svg>
+      <h3 class="service-name">Villa Roof Waterproofing</h3>
+      <p class="service-desc">Dubai villa roofs are exposed to constant thermal expansion and strong UV radiation. Our liquid waterproofing system seals concrete roofs, terraces and parapet details with a seamless membrane that prevents water penetration and protects the building structure long-term.</p>
+      <a href="tel:+971000000000" class="service-arrow"><span class="service-arrow-line"></span> Get a Quote</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-num">S.02</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="4" y="16" width="40" height="28" stroke="rgba(200,184,154,0.8)"/>
+        <path d="M4 16H44" stroke="rgba(200,184,154,0.6)" stroke-width="2"/>
+        <line x1="4" y1="22" x2="44" y2="22" stroke="rgba(255,255,255,0.2)"/>
+        <rect x="16" y="28" width="16" height="16" stroke="rgba(255,255,255,0.3)"/>
+      </svg>
+      <h3 class="service-name">Flat Roof Sealing</h3>
+      <p class="service-desc">Commercial buildings and apartment blocks require reliable waterproof protection. Our seamless waterproofing systems provide long-lasting protection for flat roofs, technical installations and large commercial roof areas. Suitable for concrete, tile, metal and sandwich panel structures.</p>
+      <a href="tel:+971000000000" class="service-arrow"><span class="service-arrow-line"></span> Get a Quote</a>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="service-num">S.03</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 20L24 8L44 20V44H4V20Z" stroke="rgba(200,184,154,0.8)"/>
+        <path d="M4 20H44" stroke="rgba(200,184,154,0.4)"/>
+        <line x1="14" y1="8" x2="14" y2="44" stroke="rgba(255,255,255,0.15)"/>
+        <line x1="24" y1="8" x2="24" y2="44" stroke="rgba(255,255,255,0.15)"/>
+        <line x1="34" y1="8" x2="34" y2="44" stroke="rgba(255,255,255,0.15)"/>
+      </svg>
+      <h3 class="service-name">Warehouse & Industrial</h3>
+      <p class="service-desc">Industrial and warehouse roofs require durable waterproofing for large surfaces and metal roof structures. Frankosil® liquid membrane technology creates a flexible waterproof barrier suitable for concrete decks, metal roofs and sandwich panel structures across Dubai's industrial zones.</p>
+      <a href="tel:+971000000000" class="service-arrow"><span class="service-arrow-line"></span> Get a Quote</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-num">S.04</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="8" y="8" width="32" height="32" rx="2" stroke="rgba(200,184,154,0.8)"/>
+        <path d="M8 24H40" stroke="rgba(255,255,255,0.3)"/>
+        <circle cx="24" cy="16" r="4" stroke="rgba(200,184,154,0.6)"/>
+        <path d="M16 36H32" stroke="rgba(255,255,255,0.3)"/>
+      </svg>
+      <h3 class="service-name">Townhouse Sealing</h3>
+      <p class="service-desc">Townhouse roofs often share drainage systems and structural connections between units. Our specialized approach addresses party wall junctions, shared drainage details and terrace connections with precise membrane application and fleece reinforcement.</p>
+      <a href="tel:+971000000000" class="service-arrow"><span class="service-arrow-line"></span> Get a Quote</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-num">S.05</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="24" r="16" stroke="rgba(200,184,154,0.8)"/>
+        <path d="M24 8V16M24 32V40M8 24H16M32 24H40" stroke="rgba(255,255,255,0.3)"/>
+        <circle cx="24" cy="24" r="6" stroke="rgba(200,184,154,0.5)"/>
+      </svg>
+      <h3 class="service-name">Roof Inspection</h3>
+      <p class="service-desc">Professional roof inspections with detailed reports. We identify weak points, existing damage and the condition of current waterproofing before prescribing the ideal solution. Every project begins with a thorough free on-site assessment.</p>
+      <a href="tel:+971000000000" class="service-arrow"><span class="service-arrow-line"></span> Book Inspection</a>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="service-num">S.06</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 40V20L24 8L40 20V40H8Z" stroke="rgba(200,184,154,0.8)"/>
+        <path d="M8 20H40" stroke="rgba(200,184,154,0.4)"/>
+        <circle cx="24" cy="30" r="6" stroke="rgba(255,255,255,0.4)"/>
+        <path d="M21 30L23 32L27 28" stroke="rgba(200,184,154,0.8)" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h3 class="service-name">Terrace & Parapet</h3>
+      <p class="service-desc">Exposed terraces, parapets and balcony junctions are critical weak points for water intrusion. Our precision application covers every edge, joint and penetration detail — ensuring complete protection across all vulnerable transition zones.</p>
+      <a href="tel:+971000000000" class="service-arrow"><span class="service-arrow-line"></span> Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-header reveal">
+    <span class="section-number">03</span>
+    <h2 class="section-title">HOW WE<br><em>WORK</em>.</h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-node active">
+        <span class="step-node-num">01</span>
+      </div>
+      <h4 class="step-title">Free Inspection</h4>
+      <p class="step-desc">We conduct a thorough on-site inspection of your roof, identifying all vulnerable points and assessing the condition of existing waterproofing.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-node">
+        <span class="step-node-num">02</span>
+      </div>
+      <h4 class="step-title">Detailed Report</h4>
+      <p class="step-desc">You receive a transparent quotation with detailed breakdown of required work, materials, and timeline — no hidden costs.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-node">
+        <span class="step-node-num">03</span>
+      </div>
+      <h4 class="step-title">Surface Preparation</h4>
+      <p class="step-desc">All surfaces are cleaned, primed and prepared. Cracks are sealed, drains inspected and the substrate is made ready for application.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-4">
+      <div class="step-node">
+        <span class="step-node-num">04</span>
+      </div>
+      <h4 class="step-title">Membrane Application</h4>
+      <p class="step-desc">Frankosil® liquid membrane is applied with fleece reinforcement in a seamless, continuous system — no joints, no weak points.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-5">
+      <div class="step-node">
+        <span class="step-node-num">05</span>
+      </div>
+      <h4 class="step-title">Final Inspection</h4>
+      <p class="step-desc">Full quality inspection and handover. Your 20-year warranty documentation is provided and the project is complete within 1–2 days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="tech" id="technology">
+  <div class="tech-grid">
+    <div>
+      <div class="section-header reveal">
+        <span class="section-number">04</span>
+        <h2 class="section-title">GERMAN<br><em>ENGINEERING</em><br>FOR UAE<br>CONDITIONS.</h2>
+      </div>
+      <div class="tech-features reveal reveal-delay-1">
+        <div class="tech-feature">
+          <svg class="tech-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7V12C2 17 6.5 21.5 12 22C17.5 21.5 22 17 22 12V7L12 2Z"/></svg>
+          <div class="tech-feature-text">
+            <h4>Seamless Protection</h4>
+            <p>Unlike tile or sheet systems, the liquid membrane forms a single continuous layer with no joints — eliminating every possible entry point for water.</p>
+          </div>
+        </div>
+        <div class="tech-feature">
+          <svg class="tech-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6V12L16 14"/></svg>
+          <div class="tech-feature-text">
+            <h4>Fleece Reinforcement</h4>
+            <p>Embedded non-woven fleece adds structural integrity, accommodating the structural movement common in Dubai's extreme temperature cycles.</p>
+          </div>
+        </div>
+        <div class="tech-feature">
+          <svg class="tech-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12L12 3L21 12V20H15V15H9V20H3V12Z"/></svg>
+          <div class="tech-feature-text">
+            <h4>Universal Adhesion</h4>
+            <p>Bonds directly to concrete, tile, metal and sandwich panel roofs — making it the ideal solution for Dubai's varied building stock.</p>
+          </div>
+        </div>
+        <div class="tech-feature">
+          <svg class="tech-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8 2 4 5 4 10C4 16 12 22 12 22C12 22 20 16 20 10C20 5 16 2 12 2Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="tech-feature-text">
+            <h4>Eco-Certified Formula</h4>
+            <p>ISO-certified management systems ensure responsible environmental practices on every project — safe for building occupants and the environment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tech-visual reveal reveal-delay-2">
+      <div class="tech-card">
+        <div class="tech-card-label">Made in Germany</div>
+        <h3>FRANKOSIL®<br>LIQUID<br>MEMBRANE</h3>
+        <p>The most advanced liquid waterproofing system engineered specifically for extreme heat environments. Applied as a seamless, self-healing membrane that stretches, adapts and protects indefinitely.</p>
+        <div class="tech-specs">
+          <div class="spec-item">
+            <span class="spec-val">120°C</span>
+            <span class="spec-key">Max Surface Temp</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-val">100%</span>
+            <span class="spec-key">Seamless Coverage</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-val">20yr</span>
+            <span class="spec-key">Warranty</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-val">1–2</span>
+            <span class="spec-key">Day Installation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-header reveal">
+    <span class="section-number">05</span>
+    <h2 class="section-title">TRANSPARENT<br><em>PRICING</em>.</h2>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal reveal-delay-1">
+      <span class="price-badge">Standard</span>
+      <h3 class="price-name">Essential Seal</h3>
+      <p class="price-label">For standard flat roofs and terraces in good condition.</p>
+      <div class="price-amount">
+        <span class="price-currency">AED</span>
+        <span>189</span>
+        <span class="price-unit">per m²</span>
+      </div>
+      <div class="price-divider"></div>
+      <ul class="price-list">
+        <li>Surface cleaning & preparation</li>
+        <li>Single-layer Frankosil® membrane</li>
+        <li>Edge and parapet treatment</li>
+        <li>Final inspection report</li>
+        <li>10-year warranty</li>
+      </ul>
+      <a href="tel:+971000000000" class="price-cta">Get a Quote</a>
+    </div>
+    <div class="price-card featured reveal reveal-delay-2">
+      <span class="price-badge">Most Popular</span>
+      <h3 class="price-name">Premium Protection</h3>
+      <p class="price-label">Full-spec system for villas, townhouses and commercial buildings.</p>
+      <div class="price-amount">
+        <span class="price-currency">AED</span>
+        <span>229</span>
+        <span class="price-unit">per m²</span>
+      </div>
+      <div class="price-divider"></div>
+      <ul class="price-list">
+        <li>Full inspection & detailed report</li>
+        <li>Crack injection & repair</li>
+        <li>Double-layer membrane + fleece</li>
+        <li>Full parapet, drain & joint detail</li>
+        <li>Final quality inspection</li>
+        <li>20-year warranty</li>
+      </ul>
+      <a href="tel:+971000000000" class="price-cta">Get a Quote</a>
+    </div>
+    <div class="price-card reveal reveal-delay-3">
+      <span class="price-badge">Industrial</span>
+      <h3 class="price-name">Warehouse & Industrial</h3>
+      <p class="price-label">Custom solutions for large metal and concrete industrial roofs.</p>
+      <div class="price-amount">
+        <span class="price-currency">AED</span>
+        <span>229+</span>
+        <span class="price-unit">per m²</span>
+      </div>
+      <div class="price-divider"></div>
+      <ul class="price-list">
+        <li>Full roof condition assessment</li>
+        <li>Metal, sandwich panel & concrete</li>
+        <li>Skylight and penetration treatment</li>
+        <li>Screw head & joint sealing</li>
+        <li>Bulk pricing for large areas</li>
+        <li>Custom warranty terms</li>
+      </ul>
+      <a href="tel:+971000000000" class="price-cta">Request Survey</a>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section class="coverage" id="coverage">
+  <div class="coverage-inner">
+    <div>
+      <div class="section-header reveal">
+        <span class="section-number">06</span>
+        <h2 class="section-title">WE COVER<br><em>ALL OF</em><br>DUBAI.</h2>
+      </div>
+      <div class="location-list reveal reveal-delay-1">
+        <div class="location-item">Jumeirah</div>
+        <div class="location-item">Dubai Marina</div>
+        <div class="location-item">Arabian Ranches</div>
+        <div class="location-item">Business Bay</div>
+        <div class="location-item">Palm Jumeirah</div>
+        <div class="location-item">Downtown Dubai</div>
+        <div class="location-item">Emirates Hills</div>
+        <div class="location-item">Mirdif</div>
+        <div class="location-item">Al Barsha</div>
+        <div class="location-item">Jebel Ali</div>
+        <div class="location-item">Deira</div>
+        <div class="location-item">Al Quoz</div>
+        <div class="location-item">DIFC</div>
+        <div class="location-item">Dubai Hills</div>
+        <div class="location-item">Silicon Oasis</div>
+        <div class="location-item">Abu Dhabi</div>
+        <div class="location-item">Sharjah</div>
+        <div class="location-item">Across UAE</div>
+      </div>
+    </div>
+    <div class="map-placeholder reveal reveal-delay-2">
+      <span class="map-label">UAE</span>
+      <!-- Animated Dubai map dots -->
+      <div class="map-dot" style="top:45%;left:55%;animation-delay:0s;"></div>
+      <div class="map-dot" style="top:52%;left:48%;animation-delay:0.5s;width:6px;height:6px;"></div>
+      <div class="map-dot" style="top:38%;left:60%;animation-delay:1s;width:5px;height:5px;"></div>
+      <div class="map-dot" style="top:55%;left:55%;animation-delay:1.5s;width:7px;height:7px;"></div>
+      <div class="map-dot" style="top:42%;left:45%;animation-delay:0.3s;width:5px;height:5px;"></div>
+      <div class="map-dot" style="top:60%;left:42%;animation-delay:0.8s;width:6px;height:6px;"></div>
+      <div class="map-dot" style="top:35%;left:52%;animation-delay:1.2s;width:4px;height:4px;"></div>
+      <span class="map-uae-text">Dubai & UAE Wide Coverage</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header reveal">
+    <span class="section-number">07</span>
+    <h2 class="section-title">CLIENT<br><em>STORIES</em>.</h2>
+  </div>
+  <div class="testimonials-track-wrapper">
+    <div class="testimonials-track" id="testimonialTrack">
+      <!-- Cards doubled for infinite loop -->
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">They responded quickly and gave us a tailored waterproofing solution for our villa. The team was professional, clean, and finished within two days. No leaks since — even after the heavy April rains.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AK</div>
+          <div>
+            <span class="testimonial-name">Ahmed K.</span>
+            <span class="testimonial-loc">Jumeirah Villa, Dubai</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Professional team with great attention to detail. The leak hasn't returned after heavy rain. The 20-year warranty gave us total peace of mind. Worth every dirham.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SM</div>
+          <div>
+            <span class="testimonial-name">Sarah M.</span>
+            <span class="testimonial-loc">Arabian Ranches Townhouse</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Affordable price, and they gave me a clear report before starting. I felt in control of the whole job. Our warehouse roof has been completely leak-free for 8 months now.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RM</div>
+          <div>
+            <span class="testimonial-name">Rahul M.</span>
+            <span class="testimonial-loc">Al Quoz Warehouse, Dubai</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Very professional team. This waterproofing company is one of the few good companies in the Emirates and they work very carefully. The German system they use is clearly superior.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MH</div>
+          <div>
+            <span class="testimonial-name">Mohammed H.</span>
+            <span class="testimonial-loc">Business Bay Apartment Block</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Our flat roof had been leaking for two seasons. RoofSealing.ae inspected the same day we called, gave us a detailed written report, and completed the job perfectly. Highly recommended.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LT</div>
+          <div>
+            <span class="testimonial-name">Linda T.</span>
+            <span class="testimonial-loc">Palm Jumeirah Villa</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">فريق محترف في إتقان العمل وإنجازه في المدة المتفق عليها. التقنية الألمانية ممتازة والضمان لمدة 20 سنة أعطانا ثقة كاملة.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">KA</div>
+          <div>
+            <span class="testimonial-name">Khalid A.</span>
+            <span class="testimonial-loc">Dubai Hills Estate</span>
+          </div>
+        </div>
+      </div>
+      <!-- Duplicate set for seamless loop -->
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">They responded quickly and gave us a tailored waterproofing solution for our villa. The team was professional, clean, and finished within two days. No leaks since — even after the heavy April rains.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AK</div>
+          <div>
+            <span class="testimonial-name">Ahmed K.</span>
+            <span class="testimonial-loc">Jumeirah Villa, Dubai</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Professional team with great attention to detail. The leak hasn't returned after heavy rain. The 20-year warranty gave us total peace of mind. Worth every dirham.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SM</div>
+          <div>
+            <span class="testimonial-name">Sarah M.</span>
+            <span class="testimonial-loc">Arabian Ranches Townhouse</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Affordable price, and they gave me a clear report before starting. I felt in control of the whole job. Our warehouse roof has been completely leak-free for 8 months now.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RM</div>
+          <div>
+            <span class="testimonial-name">Rahul M.</span>
+            <span class="testimonial-loc">Al Quoz Warehouse, Dubai</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Very professional team. This waterproofing company is one of the few good companies in the Emirates and they work very carefully. The German system they use is clearly superior.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MH</div>
+          <div>
+            <span class="testimonial-name">Mohammed H.</span>
+            <span class="testimonial-loc">Business Bay Apartment Block</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Our flat roof had been leaking for two seasons. RoofSealing.ae inspected the same day we called, gave us a detailed written report, and completed the job perfectly. Highly recommended.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LT</div>
+          <div>
+            <span class="testimonial-name">Linda T.</span>
+            <span class="testimonial-loc">Palm Jumeirah Villa</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">فريق محترف في إتقان العمل وإنجازه في المدة المتفق عليها. التقنية الألمانية ممتازة والضمان لمدة 20 سنة أعطانا ثقة كاملة.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">KA</div>
+          <div>
+            <span class="testimonial-name">Khalid A.</span>
+            <span class="testimonial-loc">Dubai Hills Estate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="reveal">
+      <div class="section-header">
+        <span class="section-number">08</span>
+        <h2 class="section-title">COMMON<br><em>QUESTIONS</em>.</h2>
+      </div>
+    </div>
+    <div class="faq-list reveal reveal-delay-2">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>What causes roof leaks in Dubai?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Roof leaks in Dubai are most commonly caused by extreme heat leading to thermal expansion and contraction of roofing materials, UV degradation of older membranes, and the sudden heavy rainfall that overwhelms drainage systems. Structural movement over time also opens micro-cracks in joints and parapet details.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>How much does roof waterproofing cost in Dubai?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Our projects start from AED 189 per square meter for standard applications, with the average premium project at AED 229 per sqm. The final cost depends on roof size, surface condition, access difficulty, and drainage details. Every project receives a transparent written quotation after a free inspection.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>How long does waterproofing take to complete?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Most residential projects are completed within 1–2 days, including surface preparation, membrane application and final inspection. Larger industrial or commercial roofs may take 3–5 days depending on area size. We work efficiently to minimize disruption to your daily life.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>What warranty do you provide?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Every RoofSealing.ae project is backed by a comprehensive 20-year warranty covering the waterproofing system against leakage and material failure. This warranty is documented and transferable — adding real value to your property.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>What surfaces can the system be applied to?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>The Frankosil® liquid membrane system adheres directly to concrete, tile, metal, and sandwich panel roofs. This makes it suitable for virtually every type of roof structure found in Dubai — from traditional villa concrete roofs to modern industrial sandwich panel warehouses.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>Is a professional inspection required first?</h4>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes — every roof is different. We conduct a free professional inspection to assess the existing waterproofing condition, identify all problem areas, and determine the most suitable solution. This ensures you get exactly the right treatment and an accurate final quotation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <h2 class="cta-banner-title">STOP<br>THE <span>LEAK.</span><br>TODAY.</h2>
+  <p class="cta-banner-sub">Free on-site inspection. Transparent quote. Completed in 1–2 days. Guaranteed for 20 years. Call us now — we're ready.</p>
+  <div class="cta-buttons">
+    <a href="tel:+971000000000" class="btn-primary">Call for Free Inspection</a>
+    <a href="https://wa.me/971000000000" class="btn-secondary">WhatsApp Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">ROOF<span>SEALING</span>.AE</span>
+      <p class="footer-tagline">Professional roof waterproofing for villas, flat roofs and warehouses across Dubai and the UAE. German technology, local expertise.</p>
+      <a href="tel:+971000000000" class="footer-contact-item">
+        <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +971 00 000 0000
+      </a>
+      <a href="mailto:info@roofsealing.ae" class="footer-contact-item">
+        <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        info@roofsealing.ae
+      </a>
+    </div>
+    <div>
+      <h5 class="footer-col-title">Services</h5>
+      <ul class="footer-links">
+        <li><a href="#">Villa Waterproofing</a></li>
+        <li><a href="#">Flat Roof Sealing</a></li>
+        <li><a href="#">Warehouse & Industrial</a></li>
+        <li><a href="#">Townhouse Sealing</a></li>
+        <li><a href="#">Roof Inspection</a></li>
+        <li><a href="#">Terrace & Parapet</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="footer-col-title">Company</h5>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Technology</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Coverage Areas</a></li>
+        <li><a href="#">Case Studies</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="footer-col-title">Coverage</h5>
+      <ul class="footer-links">
+        <li><a href="#">Dubai</a></li>
+        <li><a href="#">Abu Dhabi</a></li>
+        <li><a href="#">Sharjah</a></li>
+        <li><a href="#">Ajman</a></li>
+        <li><a href="#">Ras Al Khaimah</a></li>
+        <li><a href="#">UAE Wide</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 RoofSealing.ae — IDT Trading LLC & IDT Services LLC FZ. All rights reserved.</span>
+    <div class="footer-iso">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      ISO Certified Operations
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/971000000000" class="whatsapp-float" title="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="var(--black)">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // ── LOADER ──
+  const loader = document.getElementById('loader');
+  const loaderPct = document.getElementById('loaderPct');
+  let count = 0;
+  const pctInterval = setInterval(() => {
+    count = Math.min(count + Math.floor(Math.random() * 12 + 3), 100);
+    loaderPct.textContent = count + '%';
+    if (count >= 100) {
+      clearInterval(pctInterval);
+      setTimeout(() => loader.classList.add('hidden'), 400);
+    }
+  }, 60);
+
+  // ── CURSOR ──
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let cx = 0, cy = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = cx + 'px';
+    cursor.style.top = cy + 'px';
+    rx += (cx - rx) * 0.12;
+    ry += (cy - ry) * 0.12;
+    cursorRing.style.left = rx + 'px';
+    cursorRing.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // ── RAIN CANVAS ──
+  const canvas = document.getElementById('rainCanvas');
+  const ctx = canvas.getContext('2d');
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  const drops = Array.from({ length: 60 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    speed: 2 + Math.random() * 4,
+    length: 12 + Math.random() * 20,
+    opacity: 0.02 + Math.random() * 0.06
+  }));
+  function drawRain() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drops.forEach(d => {
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x - 1, d.y + d.length);
+      ctx.strokeStyle = `rgba(200,184,154,${d.opacity})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      d.y += d.speed;
+      if (d.y > canvas.height) {
+        d.y = -d.length;
+        d.x = Math.random() * canvas.width;
+      }
+    });
+    requestAnimationFrame(drawRain);
+  }
+  drawRain();
+
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // ── COUNT UP ──
+  const countEls = document.querySelectorAll('.count-up');
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = Math.floor(current);
+          if (current >= target) clearInterval(timer);
+        }, 20);
+        countObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  countEls.forEach(el => countObs.observe(el));
+
+  // ── FAQ ──
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-toggle').textContent = '+';
+    });
+    if (!wasOpen) {
+      item.classList.add('open');
+      el.querySelector('.faq-toggle').textContent = '−';
+    }
+  }
+
+  // ── LIVE TICKER ──
+  const ticker = document.getElementById('liveTicker');
+  const weatherVal = document.getElementById('weatherVal');
+  const temps = ['42°C · UV Extreme', '39°C · UV High', '45°C · UV Extreme', '41°C · UV Very High'];
+  let tempIdx = 0;
+  setTimeout(() => ticker.classList.add('show'), 3000);
+  setInterval(() => {
+    tempIdx = (tempIdx + 1) % temps.length;
+    weatherVal.style.opacity = '0';
+    setTimeout(() => {
+      weatherVal.textContent = temps[tempIdx];
+      weatherVal.style.opacity = '1';
+    }, 300);
+  }, 4000);
+  weatherVal.style.transition = 'opacity 0.3s';
+
+  // ── STICKY NAV ──
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) nav.style.backdropFilter = 'blur(20px)';
+    else nav.style.backdropFilter = 'none';
+  });
+
+  // ── PROCESS STEP HOVER ──
+  document.querySelectorAll('.process-step').forEach(step => {
+    step.addEventListener('mouseenter', () => {
+      step.querySelector('.step-node').classList.add('active');
+    });
+    step.addEventListener('mouseleave', () => {
+      if (!step.querySelector('.step-node').style.borderColor) {
+        step.querySelector('.step-node').classList.remove('active');
+      }
+    });
+  });
+</script>
+</body>
+</html>
